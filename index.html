@@ -104,11 +104,11 @@
       <section class="reveal" aria-labelledby="intro">
         <div class="w-full p-4 sm:p-5 md:p-7 max-w-2xl mx-auto">
           <div class="flex flex-col items-center text-center gap-6 w-full">
-            <div class="flex flex-col gap-4 w-full">
-              <div class="text-secondary" aria-hidden="true">01</div>
+            <div class="flex flex-col gap-4 w-full marker-root" data-marker>
+              <div class="text-secondary" aria-hidden="true" data-flap>01</div>
               <h1 id="intro" data-scramble class="text-foreground font-medium">Hey! I’m Shyam.</h1>
               <p class="text-secondary">
-                Full name Shyamalan Kannan. I’m a software engineer in Seattle.
+                Full name Shyamalan Kannan. I’m a software engineer in <span data-mark="underline">Seattle</span>.
                 I build backend systems and tools for coding agents (AI programs that write and edit code) in Python, TypeScript, and Rust.
               </p>
               <p class="text-secondary">
@@ -120,7 +120,7 @@
                 building restaurant-operations software with Next.js,
                 PostgreSQL, and Cloudflare. I’m on
                 <abbr class="keep-case" title="Optional Practical Training">OPT</abbr>
-                and open to full-time backend and agent-tooling roles. Happy to
+                and <mark data-mark="highlight">open to full-time backend and agent-tooling roles</mark>. Happy to
                 relocate.
               </p>
               <div class="text-secondary">
@@ -142,7 +142,7 @@
         <div class="w-full p-4 sm:p-5 md:p-7 max-w-2xl mx-auto">
           <div class="flex flex-col items-center text-center gap-6 w-full">
             <div class="flex flex-col gap-4 w-full">
-              <div class="text-secondary" aria-hidden="true">02</div>
+              <div class="text-secondary" aria-hidden="true" data-flap>02</div>
               <h2 id="projects" class="text-foreground font-medium">Some things I’ve built:</h2>
               <p class="text-secondary">
                 unimem gives Claude Code, Codex, and Cursor one shared memory
@@ -152,10 +152,10 @@
                 it undoes an edit if the file no longer parses.
               </p>
               <div class="mt-2 w-full text-left">
-                <div class="flex flex-col py-2">
+                <div class="flex flex-col py-2 project-rows" data-project-rows>
                   <a class="row-link flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-3 py-3" target="_blank" rel="noopener noreferrer" href="https://github.com/Yabuku-xD/unimem">
                     <div class="flex items-center gap-3">
-                      <div class="w-6 flex items-center justify-center shrink-0">
+                      <div class="w-6 flex items-center justify-center shrink-0 agent-icon" data-agent-icon>
                         <img decoding="async" alt="" loading="lazy" width="20" height="20" class="object-contain" src="assets/img/icons/github.svg" />
                       </div>
                       <h3 class="text-sm font-medium text-foreground keep-case">unimem</h3>
@@ -165,7 +165,7 @@
                   <div class="border-b border-border border-dashed"></div>
                   <a class="row-link flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-3 py-3" target="_blank" rel="noopener noreferrer" href="https://github.com/Yabuku-xD/bread">
                     <div class="flex items-center gap-3">
-                      <div class="w-6 flex items-center justify-center shrink-0">
+                      <div class="w-6 flex items-center justify-center shrink-0 agent-icon" data-agent-icon>
                         <img decoding="async" alt="" loading="lazy" width="20" height="20" class="object-contain" src="assets/img/icons/github.svg" />
                       </div>
                       <h3 class="text-sm font-medium text-foreground">Bread</h3>
@@ -175,7 +175,7 @@
                   <div class="border-b border-border border-dashed"></div>
                   <a class="row-link flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-3 py-3" target="_blank" rel="noopener noreferrer" href="https://github.com/Yabuku-xD/omfx">
                     <div class="flex items-center gap-3">
-                      <div class="w-6 flex items-center justify-center shrink-0">
+                      <div class="w-6 flex items-center justify-center shrink-0 agent-icon" data-agent-icon>
                         <img decoding="async" alt="" loading="lazy" width="20" height="20" class="object-contain" src="assets/img/icons/github.svg" />
                       </div>
                       <h3 class="text-sm font-medium text-foreground keep-case">omfx</h3>
@@ -202,7 +202,7 @@
         <div class="w-full p-4 sm:p-5 md:p-7 max-w-2xl mx-auto">
           <div class="flex flex-col items-center text-center gap-6 w-full">
             <div class="flex flex-col gap-4 w-full">
-              <div class="text-secondary" aria-hidden="true">03</div>
+              <div class="text-secondary" aria-hidden="true" data-flap>03</div>
               <h2 id="contributions" class="text-foreground font-medium">Contributed to:</h2>
               <p class="text-secondary">
                 Fixes and features in other people’s open-source projects.
@@ -255,6 +255,8 @@
                 </div>
               </div>
             </div>
+            <!-- My GitHub days as blocks (craft/terrain.js), from /api/github/contributions. -->
+            <div class="terrain-slot w-full" data-terrain></div>
             <a class="cta" href="/contributions"
               >Read the pull requests<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path></svg
             ></a>
@@ -267,7 +269,7 @@
         <div class="w-full p-4 sm:p-5 md:p-7 max-w-2xl mx-auto">
           <div class="flex flex-col items-center text-center gap-4 w-full">
             <div class="flex flex-col gap-3 w-full">
-              <div class="text-secondary" aria-hidden="true">04</div>
+              <div class="text-secondary" aria-hidden="true" data-flap>04</div>
               <h2 id="listening" class="text-foreground font-medium">And here’s what I’m listening to.</h2>
               <p class="text-secondary">
                 Pulled live from my Spotify. Turn the dial to go further back.
@@ -300,7 +302,7 @@
         <div class="w-full p-4 sm:p-5 md:p-7 max-w-2xl mx-auto">
           <div class="flex flex-col items-center text-center gap-6 w-full">
             <div class="flex flex-col gap-4 w-full">
-              <div class="text-secondary" aria-hidden="true">05</div>
+              <div class="text-secondary" aria-hidden="true" data-flap>05</div>
               <h2 id="say-hi" class="text-foreground font-medium">Please say hi!</h2>
               <p class="text-secondary">
                 Email works best. Job leads, questions about something above,
@@ -332,6 +334,8 @@
                 and what this site logs is on the
                 <a class="ulink" href="/privacy"><span class="ulink-text">privacy page</span></a>.
               </p>
+              <!-- Filled in by craft/local-time.js with the time in Seattle. -->
+              <p class="text-secondary local-time" data-local-time="America/Los_Angeles" hidden></p>
             </div>
           </div>
         </div>

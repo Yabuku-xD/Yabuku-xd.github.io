@@ -25,6 +25,22 @@ export const copy = {
     pause: "Pause",
     play: "Play",
   },
+  home: {
+    // Under the say-hi paragraph; `part` is a key of `parts`.
+    localTime: (time, part) => `Right now it is ${time} in Seattle, ${copy.home.parts[part]}.`,
+    parts: { night: "at night", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening" },
+    terrain: {
+      switchLabel: "How to show my GitHub days",
+      views: { flat: "Flat", hills: "Hills" },
+      label: "My GitHub days as blocks, one per day. Use the arrow keys to read one day at a time.",
+      total: (n, weeks) => `${n.toLocaleString("en-US")} contributions on GitHub in the last ${weeks} weeks`,
+      day: (date, n) => `${date}: ${n === 0 ? "nothing saved" : `${n} ${n === 1 ? "contribution" : "contributions"}`}`,
+      hint: "Point at a block to read its day.",
+      loading: "Getting my days from GitHub",
+      error: "GitHub is not answering right now. Reload the page in a minute.",
+      empty: "No days to show yet.",
+    },
+  },
   email: {
     copied: "Email address copied.",
     copyFailed: (address) => `Copying did not work. The address is ${address}.`,

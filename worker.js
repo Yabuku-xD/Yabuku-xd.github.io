@@ -39,6 +39,13 @@ const SPOTIFY_SCOPES = "user-read-currently-playing user-read-recently-played us
 const STATE_COOKIE = "spotify_state";
 const SPOTIFY_RANGES = new Set(["short_term", "medium_term", "long_term"]);
 
+// The homepage's "small steps add up" toy reads the owner's public GitHub
+// contribution calendar. GitHub has no token-free JSON for it, so the worker
+// reads the same HTML fragment the profile page loads and caches the result.
+const GITHUB_USER = "Yabuku-xD";
+const GITHUB_PATH = "/api/github/contributions";
+const GITHUB_TTL = 6 * 60 * 60;
+
 // Sent with every response. The one inline script on each page adds the "js"
 // class before first paint; its hash is the only inline code the policy runs.
 // Album art and artist photos come from Spotify's image hosts over https.
@@ -106,6 +113,17 @@ async function route(request, env) {
       res = Response.json({ error: String(error?.message || error) }, { status: 502 });
     }
     // Pages read this JSON; it is not a page of its own for search results.
+    res.headers.set("X-Robots-Tag", "noindex");
+    return res;
+  }
+
+  if (url.pathname === GITHUB_PATH) {
+    let res;
+    try {
+      res = new Response(...(await githubContributions()));
+    } catch (error) {
+      res = Response.json({ error: String(error?.message || error) }, { status: 502 });
+    }
     res.headers.set("X-Robots-Tag", "noindex");
     return res;
   }
@@ -412,6 +430,42 @@ function escapeHtml(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** Days and counts from GitHub's contribution calendar fragment, oldest first. */
+export function parseContributions(html) {
+  const dates = new Map();
+  for (const [cell] of html.matchAll(/<td\b[^>]*ContributionCalendar-day[^>]*>/g)) {
+    const date = /\bdata-date="(\d{4}-\d{2}-\d{2})"/.exec(cell)?.[1];
+    const id = /\bid="([^"]+)"/.exec(cell)?.[1];
+    if (date && id) dates.set(id, date);
+  }
+  const counts = new Map();
+  for (const [, id, text] of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+    const n = /^([\d,]+) contributions?\b/.exec(text.trim());
+    counts.set(id, n ? Number(n[1].replace(/,/g, "")) : 0);
+  }
+  return [...dates]
+    .map(([id, date]) => ({ date, count: counts.get(id) ?? 0 }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+/** [body, init] for the contributions JSON, cached at the edge for 6 hours. */
+async function githubContributions() {
+  const cache = globalThis.caches?.default;
+  const key = new Request(`${SITE}${GITHUB_PATH}`);
+  const hit = await cache?.match(key);
+  if (hit) return [await hit.text(), { headers: hit.headers }];
+  const res = await fetch(`https://github.com/users/${GITHUB_USER}/contributions`, {
+    headers: { Accept: "text/html", "User-Agent": "shyamalankannan.com" },
+  });
+  if (!res.ok) throw new Error(`GitHub contributions failed: HTTP ${res.status}`);
+  const days = parseContributions(await res.text());
+  if (!days.length) throw new Error("GitHub contributions page had no days");
+  const body = JSON.stringify({ total: days.reduce((sum, d) => sum + d.count, 0), days });
+  const headers = { "Content-Type": "application/json", "Cache-Control": `public, max-age=${GITHUB_TTL}` };
+  await cache?.put(key, new Response(body, { headers }));
+  return [body, { headers }];
 }
 
 async function handleSpotify(request, env) {
