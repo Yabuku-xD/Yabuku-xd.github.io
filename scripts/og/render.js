@@ -32,24 +32,15 @@ const asset = (path) => pathToFileURL(resolve(here, path)).href;
 const escape = (text) =>
   String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// A card's picture is its page's ascii scene, frozen at `still` seconds, or a
-// photo (the home card's portrait).
+// Each card's backdrop is its page's ascii scene, frozen at `still` seconds.
 const asciiScript = (
   await build({ entryPoints: [resolve(root, "scripts/ascii/hero.js")], bundle: true, format: "esm", minify: true, write: false })
 ).outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 
-const photo = (card) =>
-  card.scene
-    ? `<div class="photo" style="background:${scenes[card.scene](8, 4).meta.ground}" data-ascii-scene="${card.scene}" data-ascii-still="${card.still}" data-ascii-cell="4"></div>`
-    : `<div class="photo"><img src="${asset(card.image)}" alt="" style="object-position:${card.imagePosition}" /></div>`;
-
-function chip(text, card, index) {
-  const dot = card.liveChip && index === 0 ? '<span class="dot"></span>' : "";
-  const cls = card.keepCaseChips ? "chip keep-case" : "chip";
-  return `<span class="${cls}">${dot}${escape(text)}</span>`;
-}
+const pin = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>`;
 
 function page(card) {
+  const ground = scenes[card.scene](8, 4).meta.ground;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -64,16 +55,11 @@ function page(card) {
     --color-bg: #e2e3d8;
     --color-text: oklch(0.1496 0 0);
     --color-text-muted: oklch(0.5348 0 0 / 0.85);
-    --color-rule: #c1c2bc;
-    --color-image-outline: rgb(0 0 0 / 0.08);
-    --shadow-chip: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px rgb(0 0 0 / 0.04);
-    --shadow-image: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.18);
-    --pad: 64px;
-    --radius-image: 20px;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
   body {
+    position: relative;
     background: var(--color-bg);
     color: var(--color-text);
     font-family: GeistMono, ui-monospace, monospace;
@@ -81,85 +67,49 @@ function page(card) {
     -webkit-font-smoothing: antialiased;
   }
   .keep-case { text-transform: none; }
-  .card {
-    height: 100%;
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    gap: 56px;
-    padding: 48px 48px 48px var(--pad);
+  .scene {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 350px;
+    display: flex;
+    align-items: flex-end;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.45) 26%, rgb(0 0 0 / 0.85) 40%, #000 52%);
+    mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08) 12%, rgb(0 0 0 / 0.45) 26%, rgb(0 0 0 / 0.85) 40%, #000 52%);
   }
-  .copy { display: flex; flex-direction: column; min-width: 0; padding-top: 8px; }
-  .top { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 500; }
-  .top img { width: 32px; height: 32px; }
-  .top .url { margin-left: auto; font-weight: 400; color: var(--color-text-muted); font-size: 20px; }
-  .main { margin-top: auto; margin-bottom: auto; padding-block: 24px; }
-  .eyebrow { font-size: 22px; color: var(--color-text-muted); margin-bottom: 20px; }
+  .scene canvas { flex: none; width: 100%; }
+  .copy {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 0 64px;
+    text-align: center;
+  }
   h1 {
-    font-size: ${card.title.length > 24 ? 50 : 60}px;
-    line-height: 1.12;
+    font-size: ${card.title.length > 12 ? 92 : 112}px;
+    line-height: 1;
     font-weight: 500;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    letter-spacing: -0.05em;
   }
   p {
-    margin-top: 22px;
-    font-size: 25px;
-    line-height: 1.45;
-    color: var(--color-text-muted);
-    text-wrap: pretty;
-  }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips.compact { flex-wrap: nowrap; gap: 8px; }
-  .chips.compact .chip { padding: 0 10px; }
-  .chip {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
-    height: 44px;
-    padding: 0 16px;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: var(--shadow-chip);
-    font-size: 21px;
-    white-space: nowrap;
-  }
-  .dot { width: 10px; height: 10px; border-radius: 999px; background: #16a34a; }
-  .photo {
-    border-radius: var(--radius-image);
-    overflow: hidden;
-    box-shadow: var(--shadow-image);
-    position: relative;
-  }
-  .photo { display: flex; align-items: center; }
-  .photo canvas { flex: none; width: 100%; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    outline: 1px solid var(--color-image-outline);
-    outline-offset: -1px;
-    pointer-events: none;
+    font-size: 28px;
+    color: var(--color-text-muted);
+    letter-spacing: -0.01em;
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="copy">
-      <div class="top">
-        <img src="${asset("../../favicon.ico")}" alt="" />
-        <span>s.k</span>
-        <span class="url">shyamalankannan.com${escape(card.path)}</span>
-      </div>
-      <div class="main">
-        <div class="eyebrow">${escape(card.eyebrow)}</div>
-        <h1>${escape(card.title)}</h1>
-        <p>${escape(card.body)}</p>
-      </div>
-      <div class="${card.compactChips ? "chips compact" : "chips"}">${card.chips.map((c, i) => chip(c, card, i)).join("")}</div>
-    </div>
-    ${photo(card)}
+  <div class="scene" style="background:${ground}" data-ascii-scene="${card.scene}" data-ascii-still="${card.still}" data-ascii-cell="4"></div>
+  <div class="copy">
+    <h1>${escape(card.title)}</h1>
+    <p${card.keepCaseSubtitle ? ' class="keep-case"' : ""}>${card.pin ? pin : ""}${escape(card.subtitle)}</p>
   </div>
   <script type="module">${asciiScript}</script>
 </body>
@@ -188,9 +138,9 @@ try {
       ],
       { stdio: "ignore" },
     );
-    // WhatsApp skips preview images over roughly 300 KB. PNG output of these
-    // photos lands near 350 KB, JPEG at quality 85 near 120 KB.
-    execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "85", png, "--out", out], {
+    // WhatsApp skips preview images over roughly 300 KB. The full-width ascii
+    // band lands near 290 KB at JPEG quality 85, so render at 80 for headroom.
+    execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "80", png, "--out", out], {
       stdio: "ignore",
     });
     const kb = Math.round(statSync(out).size / 1024);
