@@ -4,11 +4,11 @@ Pull requests Shyamalan Kannan sent to other people's projects.
 
 ## hermes-agent · Nous Research
 
-An open-source agent you talk to through Discord, Slack, Telegram, or Feishu. Repository: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+An open-source agent you talk to through Discord, Slack, Telegram, or Feishu. Repository: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent). These three pull requests were closed without merging.
 
-- [#6452](https://github.com/NousResearch/hermes-agent/pull/6452) Persist Discord `/sethome` channel to `.env`
-- [#6390](https://github.com/NousResearch/hermes-agent/pull/6390) Fetch Feishu cloud document links via API
-- [#4049](https://github.com/NousResearch/hermes-agent/pull/4049) Prepare for Homebrew packaging
+- [#6452](https://github.com/NousResearch/hermes-agent/pull/6452) Persist Discord `/sethome` channel to `.env` (closed, not merged)
+- [#6390](https://github.com/NousResearch/hermes-agent/pull/6390) Fetch Feishu cloud document links via API (closed, not merged)
+- [#4049](https://github.com/NousResearch/hermes-agent/pull/4049) Prepare for Homebrew packaging (closed, not merged)
 
 ## openchamber · OpenChamber
 

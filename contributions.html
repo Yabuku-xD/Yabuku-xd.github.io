@@ -119,25 +119,25 @@
               <span class="text-secondary text-xs">Nous Research</span>
               <a class="icon-link" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer" aria-label="hermes-agent repository on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path></svg></a>
             </div>
-            <p class="text-secondary text-sm">Nous Research’s open-source agent. You talk to it through Discord, Slack, Telegram, or Feishu instead of a separate app.</p>
+            <p class="text-secondary text-sm">Nous Research’s open-source agent. You talk to it through Discord, Slack, Telegram, or Feishu instead of a separate app. These three pull requests were closed without merging.</p>
             <ul class="flex flex-col text-left" role="list">
               <li>
                 <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/NousResearch/hermes-agent/pull/6452" target="_blank" rel="noopener noreferrer">
-                  <span class="text-xs font-mono text-secondary tabular-nums">#6452</span>
+                  <span class="text-xs font-mono text-secondary tabular-nums">#6452 · closed, not merged</span>
                   <span class="text-sm text-foreground">Persist Discord <code>/sethome</code> channel to <code>.env</code></span>
                   <span class="text-xs text-secondary"><code>/sethome</code> wrote the home channel ID to <code>config.yaml</code>, not <code>.env</code>, so the setting was gone after every restart. I sent the handler through the env persistence code that already existed.</span>
                 </a>
               </li>
               <li class="border-t border-border border-dashed">
                 <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/NousResearch/hermes-agent/pull/6390" target="_blank" rel="noopener noreferrer">
-                  <span class="text-xs font-mono text-secondary tabular-nums">#6390</span>
+                  <span class="text-xs font-mono text-secondary tabular-nums">#6390 · closed, not merged</span>
                   <span class="text-sm text-foreground">Fetch Feishu cloud document links via API</span>
-                  <span class="text-xs text-secondary">When someone shared a Feishu or Lark doc, Hermes tried to open it in a browser and timed out on anything behind a login. It now reads the document through Feishu’s API.</span>
+                  <span class="text-xs text-secondary">When someone shared a Feishu or Lark doc, Hermes tried to open it in a browser and timed out on anything behind a login. The pull request read the document through Feishu’s API instead.</span>
                 </a>
               </li>
               <li class="border-t border-border border-dashed">
                 <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/NousResearch/hermes-agent/pull/4049" target="_blank" rel="noopener noreferrer">
-                  <span class="text-xs font-mono text-secondary tabular-nums">#4049</span>
+                  <span class="text-xs font-mono text-secondary tabular-nums">#4049 · closed, not merged</span>
                   <span class="text-sm text-foreground">Prepare for Homebrew packaging</span>
                   <span class="text-xs text-secondary">Dropped a dependency that broke source builds, bundled runtime assets into the source distribution, and made installed paths follow Homebrew’s layout. The release versioning didn’t change.</span>
                 </a>

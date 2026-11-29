@@ -21,7 +21,7 @@ He is currently a Software Developer Intern at [Jevan](https://jevan.ai/), build
 
 Fixes and features in other people's open-source projects.
 
-- [hermes-agent](https://github.com/NousResearch/hermes-agent): Nous Research's agent, used through Discord, Slack, Telegram, or Feishu
+- [hermes-agent](https://github.com/NousResearch/hermes-agent): Nous Research's agent, used through Discord, Slack, Telegram, or Feishu; his pull requests there were closed without merging
 - [openchamber](https://github.com/openchamber/openchamber): desktop app around the OpenCode CLI
 - [Babylon.js](https://github.com/BabylonJS/Babylon.js): open-source 3D engine for the web; he added flexbox layout and em/rem units to its GUI
 - [Every pull request](https://shyamalankannan.com/contributions.md)
