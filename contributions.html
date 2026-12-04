@@ -8,7 +8,7 @@
     <title>Open-source contributions · Shyamalan Kannan</title>
     <meta
       name="description"
-      content="Shyamalan Kannan's pull requests to Hermes Agent, OpenChamber, and Babylon.js: startup speed, concurrency fixes, and flexbox layout for a 3D engine GUI."
+      content="Shyamalan Kannan's pull requests to Hermes Agent, OpenChamber, and DuskBot: startup speed, concurrency fixes, live sync on the phone, and faster chat search."
     />
     <meta name="robots" content="index, follow" />
     <meta
@@ -25,7 +25,7 @@
     <meta property="og:title" content="Open-source contributions · Shyamalan Kannan" />
     <meta
       property="og:description"
-      content="Pull requests to Hermes Agent, OpenChamber, and Babylon.js, each with a note on what broke and how it was fixed."
+      content="Pull requests to Hermes Agent, OpenChamber, and DuskBot, each with a note on what broke and how it was fixed."
     />
     <meta
       property="og:url"
@@ -40,17 +40,17 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Open-source pull requests to hermes-agent, openchamber, and babylon.js." />
+    <meta property="og:image:alt" content="Open-source pull requests to hermes-agent, openchamber, and duskbot." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
       content="https://shyamalankannan.com/assets/og-contributions.jpg"
     />
-    <meta name="twitter:image:alt" content="Open-source pull requests to hermes-agent, openchamber, and babylon.js." />
+    <meta name="twitter:image:alt" content="Open-source pull requests to hermes-agent, openchamber, and duskbot." />
     <meta name="twitter:title" content="Open-source contributions · Shyamalan Kannan" />
     <meta
       name="twitter:description"
-      content="Pull requests to Hermes Agent, OpenChamber, and Babylon.js, each with a note on what broke and how it was fixed."
+      content="Pull requests to Hermes Agent, OpenChamber, and DuskBot, each with a note on what broke and how it was fixed."
     />
     <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16" />
     <script type="application/ld+json">
@@ -216,21 +216,70 @@
           </div>
         </section>
         <hr class="border-px reveal" />
-        <section class="reveal" aria-labelledby="babylonjs" data-toc="babylon.js">
+        <section class="reveal" aria-labelledby="duskbot" data-toc="duskbot">
           <div class="flex flex-col gap-4">
             <div class="flex items-center justify-center gap-2">
-              <h2 id="babylonjs" class="font-mono font-semibold text-primary text-sm">babylon.js</h2>
+              <h2 id="duskbot" class="font-mono font-semibold text-primary text-sm">duskbot</h2>
               <span class="text-secondary text-xs" aria-hidden="true">·</span>
-              <span class="text-secondary text-xs">BabylonJS</span>
-              <a class="icon-link" href="https://github.com/BabylonJS/Babylon.js" target="_blank" rel="noopener noreferrer" aria-label="Babylon.js repository on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path></svg></a>
+              <span class="text-secondary text-xs">DuskBotAI</span>
+              <a class="icon-link" href="https://github.com/DuskBotAI/duskbot" target="_blank" rel="noopener noreferrer" aria-label="duskbot repository on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path></svg></a>
             </div>
-            <p class="text-secondary text-sm">An open-source 3D engine for the web. Its GUI system draws buttons, panels, and text inside the 3D scene.</p>
+            <p class="text-secondary text-sm">A team of bots that run on the ChatGPT, Claude, or Grok subscription you already pay for. Each bot has its own memory and computer, and you reach them from the desktop app or your phone.</p>
             <ul class="flex flex-col text-left" role="list">
               <li>
-                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/BabylonJS/Babylon.js/pull/18881" target="_blank" rel="noopener noreferrer">
-                  <span class="text-xs font-mono text-secondary tabular-nums">#18881</span>
-                  <span class="text-sm text-foreground">Add FlexPanel and em/rem GUI units</span>
-                  <span class="text-xs text-secondary">The GUI had no flexbox, so every layout was placed by hand. FlexPanel lays controls out in rows or columns with wrapping, gaps, grow, and weighted shrink. Shrink follows the CSS Flexbox spec, and I checked the edge cases against Chrome. Sizes can also use em and rem now, so GUI text and spacing can scale from one font size. This was a sponsored bounty.</span>
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/490" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#490</span>
+                  <span class="text-sm text-foreground">Open Templates in the same window as Connect apps</span>
+                  <span class="text-xs text-secondary">Going from Connect apps to Templates played a fading copy of the old dialog over the new one, moved the window 13 px, and gave no way back. Templates now takes Connect apps’ place, with a back arrow. Its page slides in at whole pixels, so text stays sharp during the slide.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/483" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#483</span>
+                  <span class="text-sm text-foreground">Fix two tests left failing by the skills change</span>
+                  <span class="text-xs text-secondary">A skills change left two tests failing on every open pull request. A tool description had lost the word that ranked it first, and one test staged skills that the new duplicate check refused. I put the word back and gave each staged skill its own kind of work.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/482" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#482</span>
+                  <span class="text-sm text-foreground">Restore the Cloud account while the local server starts</span>
+                  <span class="text-xs text-secondary">On a desktop signed in to a dusk Cloud, the window showed about 1.8 s after its page loaded, because the account restore waited for the local server to boot. The restore now starts first, and a small holder applies its states in order once the server is up.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/481" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#481</span>
+                  <span class="text-sm text-foreground">Catch up a Live Activity whose push token arrives late</span>
+                  <span class="text-xs text-secondary">An iPhone Live Activity could stay on “Working” after a quick reply, because the turn ended before iOS gave the app the activity’s push token. The server now keeps each thread’s newest turn for 10 minutes and sends it the moment the token arrives.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/480" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#480</span>
+                  <span class="text-sm text-foreground">Update the iPhone icon count after reads on other devices</span>
+                  <span class="text-xs text-secondary">Reading every chat on the desktop left the iPhone icon showing an old count until the app opened. Within a second of a read, each iPhone whose count changed now gets a silent push that carries only the new count.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/479" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#479</span>
+                  <span class="text-sm text-foreground">Redial a silent live stream once a ping is overdue</span>
+                  <span class="text-xs text-secondary">When the route to the computer dropped, the phone’s live stream stayed open but silent and waited out a 40 s stale limit. Once a ping is 18 s overdue, it checks whether the computer answers and dials again at once. Missed messages now show in about 13 s instead of 44 s.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/478" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#478</span>
+                  <span class="text-sm text-foreground">Add property tests for six past fixes</span>
+                  <span class="text-xs text-secondary">Six bug fixes each had one example test. I added a fast-check property for each, so hundreds of generated inputs guard the fix. I checked that each property fails when its fix is taken back out.</span>
+                </a>
+              </li>
+              <li class="border-t border-border border-dashed">
+                <a class="contrib-link row-link flex flex-col gap-1 py-3" href="https://github.com/DuskBotAI/duskbot/pull/477" target="_blank" rel="noopener noreferrer">
+                  <span class="text-xs font-mono text-secondary tabular-nums">#477</span>
+                  <span class="text-sm text-foreground">Search every chat through a trigram index</span>
+                  <span class="text-xs text-secondary">Searching every chat read every message, about 80 ms on 50,000 messages, and missed capitals outside A–Z, such as Привет or École. A trigram FTS5 index now narrows each search, about 70x faster, and rows fold case the same way the query does.</span>
                 </a>
               </li>
             </ul>

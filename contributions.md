@@ -23,11 +23,18 @@ A desktop app around the OpenCode CLI agent. Repository: [openchamber/openchambe
 - [#999](https://github.com/openchamber/openchamber/pull/999) Update the todo list when task status changes
 - [#997](https://github.com/openchamber/openchamber/pull/997) Lazy-load the Markdown renderer and CodeMirror languages
 
-## babylon.js · BabylonJS
+## duskbot · DuskBotAI
 
-An open-source 3D engine for the web, with a GUI system that draws controls inside the 3D scene. Repository: [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js)
+A team of bots that run on the ChatGPT, Claude, or Grok subscription you already pay for, each with its own memory and computer. Repository: [DuskBotAI/duskbot](https://github.com/DuskBotAI/duskbot). All eight pull requests merged in December 2026.
 
-- [#18881](https://github.com/BabylonJS/Babylon.js/pull/18881) Add FlexPanel and em/rem GUI units, a sponsored bounty merged in September 2026
+- [#490](https://github.com/DuskBotAI/duskbot/pull/490) Open Templates in the same window as Connect apps
+- [#483](https://github.com/DuskBotAI/duskbot/pull/483) Fix two tests left failing by the skills change
+- [#482](https://github.com/DuskBotAI/duskbot/pull/482) Restore the Cloud account while the local server starts
+- [#481](https://github.com/DuskBotAI/duskbot/pull/481) Catch up a Live Activity whose push token arrives late
+- [#480](https://github.com/DuskBotAI/duskbot/pull/480) Update the iPhone icon count after reads on other devices
+- [#479](https://github.com/DuskBotAI/duskbot/pull/479) Redial a silent live stream once a ping is overdue
+- [#478](https://github.com/DuskBotAI/duskbot/pull/478) Add property tests for six past fixes
+- [#477](https://github.com/DuskBotAI/duskbot/pull/477) Search every chat through a trigram index
 
 The [HTML page](https://shyamalankannan.com/contributions) has a note on each pull request explaining what broke and what changed.
 

@@ -23,7 +23,7 @@ Fixes and features in other people's open-source projects.
 
 - [hermes-agent](https://github.com/NousResearch/hermes-agent): Nous Research's agent, used through Discord, Slack, Telegram, or Feishu; his pull requests there were closed without merging
 - [openchamber](https://github.com/openchamber/openchamber): desktop app around the OpenCode CLI
-- [Babylon.js](https://github.com/BabylonJS/Babylon.js): open-source 3D engine for the web; he added flexbox layout and em/rem units to its GUI
+- [DuskBot](https://github.com/DuskBotAI/duskbot): a team of bots that run on the ChatGPT, Claude, or Grok subscription you already pay for; he made its chat search faster and its phone updates quicker
 - [Every pull request](https://shyamalankannan.com/contributions.md)
 
 ## Listening

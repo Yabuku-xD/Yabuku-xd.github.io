@@ -33,7 +33,7 @@ export const cards = [
     subtitle: "Pull requests to other people’s projects",
     scene: "confluence",
     still: 3,
-    alt: "Open-source pull requests to hermes-agent, openchamber, and babylon.js.",
+    alt: "Open-source pull requests to hermes-agent, openchamber, and duskbot.",
   },
   {
     slug: "contact",

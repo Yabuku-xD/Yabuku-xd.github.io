@@ -51,4 +51,4 @@ Stack: Django · React · TypeScript · PostgreSQL · Redis · Celery
 
 - [Source on GitHub](https://github.com/Yabuku-xD/Ghosted)
 
-Open-source pull requests to Hermes Agent, OpenChamber, and Babylon.js: [contributions](https://shyamalankannan.com/contributions.md).
+Open-source pull requests to Hermes Agent, OpenChamber, and DuskBot: [contributions](https://shyamalankannan.com/contributions.md).
